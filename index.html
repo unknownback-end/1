@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para María - Una Propuesta Especial</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@300;600&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: radial-gradient(circle, #2d0b1e 0%, #000000 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            perspective: 1000px;
+        }
+
+        /* Estrellas de fondo animadas */
+        .stars-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--d) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Tarjeta Principal */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-align: center;
+            z-index: 10;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(255, 105, 180, 0.2);
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 2s ease-out;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4;
+        }
+
+        p {
+            color: #ddd;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* Botones Elegantes */
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        #btnSi {
+            background: #ff69b4;
+            color: white;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+        }
+
+        #btnSi:hover {
+            transform: scale(1.1);
+            background: #ff1493;
+            box-shadow: 0 0 25px rgba(255, 105, 180, 0.9);
+        }
+
+        #btnNo {
+            background: transparent;
+            color: #aaa;
+            border: 1px solid #aaa;
+            position: relative;
+        }
+
+        /* Efecto de pétalos */
+        .petal {
+            position: absolute;
+            background: #ffb7d5;
+            width: 15px;
+            height: 15px;
+            border-radius: 100% 0 100% 0;
+            opacity: 0.7;
+            pointer-events: none;
+            z-index: 5;
+            animation: fall var(--t) linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="stars"></div>
+
+    <div class="card">
+        <div id="content">
+            <h1 id="title">María...</h1>
+            <p id="message">Después de 4 años y un mes de magia, mi corazón solo sabe decir tu nombre. ¿Me harías el honor de ser mi San Valentín este 14 de febrero?</p>
+            <div class="buttons">
+                <button class="btn" id="btnSi">¡SÍ!</button>
+                <button class="btn" id="btnNo">No</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Crear estrellas de fondo
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = Math.random() * 3 + 'px';
+            star.style.width = size;
+            star.style.height = size;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.setProperty('--d', (Math.random() * 3 + 2) + 's');
+            starsContainer.appendChild(star);
+        }
+
+        // Crear pétalos cayendo
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.setProperty('--t', (Math.random() * 5 + 5) + 's');
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 10000);
+        }
+        setInterval(createPetal, 300);
+
+        // Lógica del botón NO (Se escapa)
+        const btnNo = document.getElementById('btnNo');
+        btnNo.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            btnNo.style.position = 'fixed';
+            btnNo.style.left = x + 'px';
+            btnNo.style.top = y + 'px';
+        });
+
+        // Lógica del botón SI
+        const btnSi = document.getElementById('btnSi');
+        const content = document.getElementById('content');
+
+        btnSi.addEventListener('click', () => {
+            content.innerHTML = `
+                <h1 style="font-size: 4rem;">¡SABÍA QUE SÍ!</h1>
+                <p style="font-size: 1.5rem;">Gracias por hacerme el Edward más feliz del mundo, María. <br><br> Te amo para siempre. ❤️</p>
+                <div style="font-size: 3rem;">🌹✨</div>
+            `;
+            // Aumentar la lluvia de pétalos
+            setInterval(createPetal, 50);
+            confettiAnimation();
+        });
+
+        function confettiAnimation() {
+            // Aquí podrías agregar una explosión extra de colores si quisieras
+        }
+    </script>
+</body>
+</html>
